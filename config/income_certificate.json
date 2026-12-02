@@ -1,0 +1,40 @@
+{
+  "_note": "SAB selectors PLACEHOLDER hain. Portal pe F12 -> Inspect karke asli id/name dalo.",
+  "login": {
+    "url": "https://YOUR-STATE-EDISTRICT-PORTAL/login",
+    "username": "#username",
+    "password": "#password",
+    "otp": "#otp",
+    "otp_submit": "#verifyOtp",
+    "logged_in_marker": "#dashboard"
+  },
+  "form": {
+    "url": "https://YOUR-STATE-EDISTRICT-PORTAL/income-certificate/apply",
+    "pre_clicks": [],
+    "fields": [
+      {"key": "applicant_name", "selector": "#applicantName"},
+      {"key": "father_name",    "selector": "#fatherName"},
+      {"key": "mother_name",    "selector": "#motherName"},
+      {"key": "dob",            "selector": "#dob"},
+      {"key": "gender",         "selector": "input[name='gender'][value='{v}']", "type": "radio"},
+      {"key": "aadhaar_number", "selector": "#aadhaar"},
+      {"key": "mobile",         "selector": "#mobile"},
+      {"key": "email",          "selector": "#email"},
+      {"key": "address",        "selector": "#address"},
+      {"key": "district",       "selector": "#district", "type": "select"},
+      {"key": "tehsil",         "selector": "#tehsil", "type": "select"},
+      {"key": "village_city",   "selector": "#village"},
+      {"key": "pincode",        "selector": "#pincode"},
+      {"key": "occupation",     "selector": "#occupation"},
+      {"key": "annual_income",  "selector": "#annualIncome"},
+      {"key": "income_source",  "selector": "#incomeSource"},
+      {"key": "purpose",        "selector": "#purpose"}
+    ],
+    "uploads": [
+      {"doc": "aadhaar",       "selector": "#fileAadhaar"},
+      {"doc": "address_proof", "selector": "#fileAddress"},
+      {"doc": "income_proof",  "selector": "#fileIncome"},
+      {"doc": "photo",         "selector": "#filePhoto"}
+    ]
+  }
+}

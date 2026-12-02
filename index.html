@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-District Bot</title>
+<style>body{font-family:system-ui;max-width:640px;margin:2rem auto;padding:0 1rem}label{display:block;margin:.6rem 0 .2rem;font-size:.85rem}input{width:100%;padding:.4rem;box-sizing:border-box}button{margin-top:1rem;padding:.6rem 1rem}#st{padding:.6rem;background:#eef;margin-top:1rem}</style>
+<h2>Income Certificate Auto-Fill</h2>
+<form id="up">
+  <label>Aadhaar</label><input type="file" name="aadhaar">
+  <label>Address proof</label><input type="file" name="address_proof">
+  <label>Income proof</label><input type="file" name="income_proof">
+  <label>Photo</label><input type="file" name="photo">
+  <button>1. Data nikalo</button>
+</form>
+<form id="rev"></form>
+<div id="otpbox" hidden><label>OTP</label><input id="otp"><button onclick="sendOtp()">OTP bhejo</button></div>
+<div id="st">Documents upload karo</div>
+<script>
+let jid;
+up.onsubmit = async e => {
+  e.preventDefault(); st.textContent = "Extract ho raha hai...";
+  const r = await fetch("/jobs", {method: "POST", body: new FormData(up)});
+  const j = await r.json();
+  if (!r.ok) { st.textContent = j.detail; return; }
+  jid = j.job_id; st.textContent = "Data check/edit karo";
+  rev.innerHTML = Object.entries(j.data).map(([k, v]) =>
+    `<label>${k}</label><input name="${k}" value="${String(v).replace(/"/g, "&quot;")}">`).join("")
+    + '<button type="button" onclick="start()">2. Sab sahi hai, form bharo</button>';
+};
+async function start() {
+  const d = Object.fromEntries(new FormData(rev));
+  await fetch(`/jobs/${jid}/data`, {method: "PUT", headers: {"Content-Type": "application/json"}, body: JSON.stringify(d)});
+  await fetch(`/jobs/${jid}/start`, {method: "POST"});
+  const t = setInterval(async () => {
+    const s = await (await fetch(`/jobs/${jid}`)).json();
+    st.textContent = s.status + ": " + s.msg;
+    otpbox.hidden = s.status !== "OTP";
+    if (["DONE", "ERROR"].includes(s.status)) clearInterval(t);
+  }, 1500);
+}
+async function sendOtp() {
+  await fetch(`/jobs/${jid}/otp`, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({otp: otp.value})});
+  otp.value = "";
+}
+</script>
