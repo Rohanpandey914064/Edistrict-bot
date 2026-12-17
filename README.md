@@ -1,4 +1,4 @@
-# E-District Income Certificate Bot (MVP)
+E-District Income Certificate Bot (MVP)
 
 ## Setup
 pip install -r requirements.txt
